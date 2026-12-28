@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffb40a" />
+
+    <title>Shivam Builds: apps and games</title>
+    <meta
+      name="description"
+      content="Drive a painted truck down the highway. Left for the apps, right for the games Shivam has built."
+    />
+
+    <!-- game mode from the very first paint; without 3D, main.js goes back to the plain list -->
+    <script>
+      if (window.WebGL2RenderingContext) document.documentElement.classList.add('driving');
+      // a tap that beats the loading is remembered
+      addEventListener('click', (e) => {
+        const b = e.target.closest('.thumb');
+        if (b) window.eager = b.id === 'left' ? -1 : 1;
+      });
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- media="print" keeps a slow font server from holding up the page -->
+    <link
+      id="fonts"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Modak&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript
+      ><link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Modak&display=swap"
+        rel="stylesheet"
+    /></noscript>
+    <link rel="stylesheet" href="/style.css?v=20261233" />
+    <link rel="modulepreload" href="/vendor/three.module.min.js" />
+    <link rel="modulepreload" href="/kit.js" />
+    <link rel="modulepreload" href="/truck.js" />
+    <link rel="modulepreload" href="/scenes.js" />
+    <link rel="modulepreload" href="/music.js" />
+  </head>
+  <body>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <!-- a flat truck on a flat road until the real one is ready -->
+    <div class="warmup" aria-hidden="true"><svg viewBox="0 0 44 26"><use href="#lorry" /></svg></div>
+
+    <header class="corner">
+      <a href="https://www.instagram.com/shivmbuilds/" target="_blank" rel="noopener noreferrer">@shivmbuilds</a>
+      <button id="music" type="button" aria-label="Play music" hidden>
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+          <path class="i-play" d="M3.5 1.6v12.8L14 8z" />
+          <path class="i-pause" d="M3 1.5h3.6v13H3zM9.4 1.5H13v13H9.4z" />
+        </svg>
+        <span>Play music</span>
+      </button>
+      <button id="horn" type="button" hidden>Horn OK Please</button>
+    </header>
+
+    <main>
+      <div class="sign" id="sign" aria-live="polite">
+        <h1 id="title">Shivam Builds</h1>
+        <p id="line">Left for apps, right for games.</p>
+        <a id="go" hidden></a>
+      </div>
+
+      <!--
+        The road map. This list is the source of truth for the whole site:
+        left to right here is left to right on the highway.
+        To add a project, add an <li> at the far end of its section. If scenes.js
+        has a landmark for its data-stop it is used, otherwise it gets a painted hoarding.
+      -->
+      <div class="route" id="route">
+        <section class="leg leg-apps" aria-labelledby="apps">
+          <h2 id="apps">Apps</h2>
+          <ul>
+            <li>
+              <a href="https://hazard.shivambuilds.com" data-stop="hazard"
+                data-line="Landslide, avalanche and flood risk, mapped across the Himalaya.">Himalayan Hazard Watch</a>
+            </li>
+            <li>
+              <a href="https://upi.shivambuilds.com" data-stop="upi"
+                data-line="Splits a big UPI payment into ₹1,999 chunks, each with its own QR.">₹1,999 Splitter</a>
+            </li>
+          </ul>
+        </section>
+
+        <a class="junction" href="/" data-stop="home">Start</a>
+
+        <section class="leg leg-games" aria-labelledby="games">
+          <h2 id="games">Games</h2>
+          <ul>
+            <li>
+              <a href="https://fightkaro.com" data-stop="showdown"
+                data-line="Pick your neta and fight best&nbsp;of&nbsp;3, solo or against a friend online.">Sansad Showdown</a>
+            </li>
+            <li>
+              <a href="https://mankiraat.com" data-stop="mankiraat"
+                data-line="Escape a haunted Sansad Bhawan before the chant catches you.">Mann Ki Raat</a>
+            </li>
+            <li>
+              <a href="https://hallabol.shivambuilds.com" data-stop="hallabol"
+                data-line="Jump barricades, gherao the police, dodge the TRP news reporters.">Halla Bol!</a>
+            </li>
+            <li>
+              <a href="https://visarjan.shivambuilds.com" data-stop="visarjan"
+                data-line="A cinematic 3D visarjan, right in your browser.">Ganesh Visarjan</a>
+            </li>
+            <li>
+              <a href="https://irctc.shivambuilds.com" data-stop="irctc"
+                data-line="Tatkal ka dard, recreated as a browser panic room.">IRCTC Rage Simulator</a>
+            </li>
+          </ul>
+        </section>
+
+        <svg class="mini" id="mini" viewBox="0 0 44 26" aria-hidden="true">
+          <g id="lorry">
+          <path d="M1 5h26v14H1z" fill="#f0371d" />
+          <path d="M1 5h26v3H1zM1 16h26v3H1z" fill="#ffb40a" />
+          <path d="M28 3h9l5 8v8H28z" fill="#00a39b" />
+          <path d="M32 6h4l3 5h-7z" fill="#fff3d6" />
+          <circle cx="8" cy="20" r="5" fill="#1d0f33" /><circle cx="8" cy="20" r="2" fill="#ffb40a" />
+          <circle cx="35" cy="20" r="5" fill="#1d0f33" /><circle cx="35" cy="20" r="2" fill="#ffb40a" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- phones and tablets: one button under each thumb. main.js writes the names in. -->
+      <div class="thumbs" id="thumbs">
+        <button class="thumb" id="left" type="button" data-to="app">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4 6.5 12l8 8M7 12h13" /></svg>
+          <span>Apps</span>
+        </button>
+        <button class="thumb" id="right" type="button" data-to="game">
+          <span>Games</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 4 8 8-8 8M17 12H4" /></svg>
+        </button>
+      </div>
+    </main>
+
+    <script
+      type="module"
+      src="/main.js?v=20261233"
+      onerror="document.documentElement.classList.remove('driving')"
+    ></script>
+  </body>
+</html>

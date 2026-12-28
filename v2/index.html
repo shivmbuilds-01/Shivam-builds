@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#1d0f33" />
+
+    <title>Shivam Builds: apps and games</title>
+    <meta name="description" content="Apps to use and games to play in your browser, built by Shivam." />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Modak&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=20261227" />
+    <link rel="modulepreload" href="../vendor/three.module.min.js" />
+  </head>
+  <body>
+    <canvas id="world" aria-hidden="true"></canvas>
+
+    <header class="top">
+      <a class="brand" id="brand" href="./">Shivam Builds</a>
+      <div class="corner">
+        <a href="https://www.instagram.com/shivmbuilds/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+          ><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+            <circle cx="12" cy="12" r="4.3" />
+            <circle cx="17.3" cy="6.7" r="0.8" fill="currentColor" stroke-width="1" />
+          </svg>
+          <span>Instagram</span></a
+        >
+        <button class="pill" id="music" type="button" aria-label="Play music" hidden>
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path class="i-play" d="M3.5 1.6v12.8L14 8z" />
+            <path class="i-pause" d="M3 1.5h3.6v13H3zM9.4 1.5H13v13H9.4z" />
+          </svg>
+          <span>Play music</span>
+        </button>
+        <button class="pill" id="horn" type="button" hidden>Horn</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- the landing: one half of the screen per section -->
+      <div class="home" id="home">
+        <h1><span>Shivam</span> <span>Builds</span></h1>
+        <a class="press" id="to-apps" href="#apps"><span aria-hidden="true">←</span> Apps</a>
+        <a class="press" id="to-games" href="#games">Games <span aria-hidden="true">→</span></a>
+        <p id="n-apps">2 to use</p>
+        <p id="n-games">5 to play</p>
+      </div>
+
+      <!-- one project at a time -->
+      <div class="stop is-away" id="stop" aria-live="polite" hidden>
+        <p class="kind" id="kind"></p>
+        <h2 id="title"></h2>
+        <p class="line" id="line"></p>
+        <div class="controls">
+          <a class="press" id="go" href="/"></a>
+          <button class="step" id="prev" type="button">←</button>
+          <button class="step" id="next" type="button">→</button>
+        </div>
+      </div>
+
+      <!--
+        Source of truth for the whole site. Left to right here is left to right on the road.
+        New app: add it at the top of Apps. New game: add it at the end of Games.
+        If scenes.js has no landmark for its data-stop, it gets a plain hoarding with its name.
+      -->
+      <nav class="map" id="map" aria-label="All projects">
+        <section class="apps" aria-labelledby="apps">
+          <h2 id="apps">Apps</h2>
+          <ul>
+            <li>
+              <a href="https://hazard.shivambuilds.com" data-stop="hazard"
+                ><b>Himalayan Hazard Watch</b>
+                <span>A risk map of landslides, avalanches and floods across the Himalaya.</span></a
+              >
+            </li>
+            <li>
+              <a href="https://upi.shivambuilds.com" data-stop="upi"
+                ><b>₹1,999 Splitter</b>
+                <span>A payment tool. Splits a big UPI amount into ₹1,999 chunks, each with its own QR.</span></a
+              >
+            </li>
+          </ul>
+        </section>
+        <section class="games" aria-labelledby="games">
+          <h2 id="games">Games</h2>
+          <ul>
+            <li>
+              <a href="https://fightkaro.com" data-stop="showdown"
+                ><b>Sansad Showdown</b>
+                <span>A fighting game. Pick your neta and play best&nbsp;of&nbsp;3, solo or against a friend online.</span></a
+              >
+            </li>
+            <li>
+              <a href="https://mankiraat.com" data-stop="mankiraat"
+                ><b>Mann Ki Raat</b>
+                <span>A horror game. Escape a haunted Sansad Bhawan before the chant catches you.</span></a
+              >
+            </li>
+            <li>
+              <a href="https://hallabol.shivambuilds.com" data-stop="hallabol"
+                ><b>Halla Bol!</b>
+                <span>A running game. Jump barricades, gherao the police and dodge TRP news reporters.</span></a
+              >
+            </li>
+            <li>
+              <a href="https://visarjan.shivambuilds.com" data-stop="visarjan"
+                ><b>Ganesh Visarjan</b>
+                <span>A 3D experience. A virtual visarjan, right in your browser.</span></a
+              >
+            </li>
+            <li>
+              <a href="https://irctc.shivambuilds.com" data-stop="irctc"
+                ><b>IRCTC Rage Simulator</b>
+                <span>A parody game. The pain of Tatkal booking, recreated in your browser.</span></a
+              >
+            </li>
+          </ul>
+        </section>
+      </nav>
+    </main>
+
+    <script type="module" src="main.js?v=20261227"></script>
+  </body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffb40a" />
+
+    <title>Shivam Builds: apps and games</title>
+    <meta
+      name="description"
+      content="Drive a painted truck down the highway. Left for the apps, right for the games Shivam has built."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Modak&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=20261224" />
+    <link rel="modulepreload" href="../vendor/three.module.min.js" />
+  </head>
+  <body>
+    <canvas id="world" aria-hidden="true"></canvas>
+
+    <header class="corner">
+      <a href="https://www.instagram.com/shivmbuilds/" target="_blank" rel="noopener noreferrer">@shivmbuilds</a>
+      <button id="horn" type="button" hidden>Horn OK Please</button>
+    </header>
+
+    <main>
+      <div class="sign" id="sign" aria-live="polite">
+        <h1 id="title">Shivam Builds</h1>
+        <p id="line">Left for apps, right for games.</p>
+        <a id="go" hidden></a>
+      </div>
+
+      <!--
+        The road map. This list is the source of truth for the whole site:
+        left to right here is left to right on the highway.
+        To add a project, add an <li> at the far end of its section. If scenes.js
+        has a landmark for its data-stop it is used, otherwise it gets a painted hoarding.
+      -->
+      <div class="route" id="route">
+        <section class="leg leg-apps" aria-labelledby="apps">
+          <h2 id="apps">Apps</h2>
+          <ul>
+            <li>
+              <a href="https://hazard.shivambuilds.com" data-stop="hazard"
+                data-line="Landslide, avalanche and flood risk, mapped across the Himalaya.">Himalayan Hazard Watch</a>
+            </li>
+            <li>
+              <a href="https://upi.shivambuilds.com" data-stop="upi"
+                data-line="Splits a big UPI payment into ₹1,999 chunks, each with its own QR.">₹1,999 Splitter</a>
+            </li>
+          </ul>
+        </section>
+
+        <a class="junction" href="./" data-stop="home">Start</a>
+
+        <section class="leg leg-games" aria-labelledby="games">
+          <h2 id="games">Games</h2>
+          <ul>
+            <li>
+              <a href="https://fightkaro.com" data-stop="showdown"
+                data-line="Pick your neta and fight best&nbsp;of&nbsp;3, solo or against a friend online.">Sansad Showdown</a>
+            </li>
+            <li>
+              <a href="https://mankiraat.com" data-stop="mankiraat"
+                data-line="Escape a haunted Sansad Bhawan before the chant catches you.">Mann Ki Raat</a>
+            </li>
+            <li>
+              <a href="https://hallabol.shivambuilds.com" data-stop="hallabol"
+                data-line="Jump barricades, gherao the police, dodge the TRP news reporters.">Halla Bol!</a>
+            </li>
+            <li>
+              <a href="https://visarjan.shivambuilds.com" data-stop="visarjan"
+                data-line="A cinematic 3D visarjan, right in your browser.">Ganesh Visarjan</a>
+            </li>
+            <li>
+              <a href="https://irctc.shivambuilds.com" data-stop="irctc"
+                data-line="Tatkal ka dard, recreated as a browser panic room.">IRCTC Rage Simulator</a>
+            </li>
+          </ul>
+        </section>
+
+        <svg class="mini" id="mini" viewBox="0 0 44 26" aria-hidden="true">
+          <path d="M1 5h26v14H1z" fill="#f0371d" />
+          <path d="M1 5h26v3H1zM1 16h26v3H1z" fill="#ffb40a" />
+          <path d="M28 3h9l5 8v8H28z" fill="#00a39b" />
+          <path d="M32 6h4l3 5h-7z" fill="#fff3d6" />
+          <circle cx="8" cy="20" r="5" fill="#1d0f33" /><circle cx="8" cy="20" r="2" fill="#ffb40a" />
+          <circle cx="35" cy="20" r="5" fill="#1d0f33" /><circle cx="35" cy="20" r="2" fill="#ffb40a" />
+        </svg>
+      </div>
+    </main>
+
+    <script type="module" src="main.js?v=20261224"></script>
+  </body>
+</html>

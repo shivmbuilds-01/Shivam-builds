@@ -1,0 +1,8 @@
+.vercel
+vercel.json
+wrangler.jsonc
+.wrangler
+.gitignore
+.assetsignore
+v1
+v2

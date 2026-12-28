@@ -1,0 +1,909 @@
+@charset "UTF-8";
+
+/*
+  Painted-truck palette. The sky, ground and light live in scenes.js;
+  main.js hands each stop's sign colours to --fill / --edge / --drop.
+*/
+:root {
+  --ink: #1d0f33;
+  --cream: #fff3d6;
+  --marigold: #ffb40a;
+  --vermilion: #f0371d;
+  --peacock: #00a39b;
+
+  --fill: var(--vermilion);
+  --edge: var(--cream);
+  --drop: var(--ink);
+  --line: var(--ink);
+  --halo: var(--cream);
+
+  --display: 'Modak', 'Baloo 2', system-ui, sans-serif;
+  --body: 'Baloo 2', system-ui, sans-serif;
+  --route-h: 112px;
+  --thumb-h: 74px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-synthesis: none;
+  font-family: var(--body);
+  font-weight: 500;
+  color: var(--ink);
+  background: linear-gradient(#ffa800, #ffe08a 62%, #e2643a 62%);
+  -webkit-font-smoothing: antialiased;
+}
+
+a,
+button {
+  color: inherit;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#world {
+  display: none;
+}
+
+/* ── corner: instagram + music + horn ───────────────────────── */
+.corner {
+  position: absolute;
+  z-index: 3;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(24px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.corner a,
+#music,
+#horn {
+  --paint: var(--cream);
+  --band: var(--peacock);
+  padding: 11px 18px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paint);
+  color: var(--ink);
+  font-weight: 800;
+  line-height: 25px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 3px var(--paint), inset 0 0 0 5px var(--band);
+  transition: transform 0.12s;
+}
+
+/* hold their places while the game loads */
+.driving .corner [hidden] {
+  display: flex !important;
+  visibility: hidden;
+}
+
+.corner > * {
+  white-space: nowrap;
+}
+
+#music {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 150px;
+}
+
+#music svg {
+  flex: none;
+  margin-top: -3px;
+}
+
+#music.is-on .i-play,
+#music:not(.is-on) .i-pause {
+  display: none;
+}
+
+#horn {
+  --paint: #d92410;
+  --band: var(--marigold);
+  color: #fff;
+}
+
+.corner a:hover,
+#music:hover,
+#horn:hover {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+#horn:active,
+#horn.is-honking {
+  transform: scale(0.92) rotate(3deg);
+}
+
+/* ── the painted sign in the sky ────────────────────── */
+.sign {
+  padding: 96px 24px 32px;
+}
+
+.sign h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800; /* for the stand-in font; Modak only comes in one weight */
+  font-size: clamp(60px, min(11vw, 19vh), 178px);
+  line-height: 0.8;
+  letter-spacing: 0.005em;
+  color: var(--fill);
+  text-wrap: balance;
+  -webkit-text-stroke: 0.09em var(--edge);
+  paint-order: stroke fill;
+  /* stacked hard shadows: a sign painter's drop shade */
+  text-shadow: 0.02em 0.02em 0 var(--drop), 0.035em 0.035em 0 var(--drop), 0.05em 0.05em 0 var(--drop),
+    0.065em 0.065em 0 var(--drop), 0.08em 0.08em 0 var(--drop), 0.095em 0.095em 0 var(--drop);
+}
+
+.sign h1.is-long {
+  font-size: clamp(56px, min(7.6vw, 14vh), 122px);
+}
+
+.sign h1 .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.sign h1 .ch {
+  display: inline-block;
+}
+
+.sign p {
+  max-width: 25ch;
+  margin: 0.7em 0 0;
+  font-size: clamp(19px, 1.75vw, 26px);
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--line);
+  text-wrap: balance;
+  -webkit-text-stroke: 0.24em var(--halo);
+  paint-order: stroke fill;
+}
+
+#go {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 0.3em 1.1em 0.16em;
+  border-radius: 14px;
+  background: var(--marigold);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(30px, 2.8vw, 42px);
+  line-height: 1.15;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 4px var(--marigold), inset 0 0 0 7px var(--vermilion), 0 7px 0 var(--ink);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+#go:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 4px var(--marigold), inset 0 0 0 7px var(--vermilion), 0 10px 0 var(--ink);
+}
+
+#go:active {
+  transform: translateY(6px);
+  box-shadow: inset 0 0 0 4px var(--marigold), inset 0 0 0 7px var(--vermilion), 0 1px 0 var(--ink);
+}
+
+/* ── no 3D: the route is simply two big lists ───────── */
+html:not(.driving) body {
+  display: flex;
+  flex-direction: column;
+  background: var(--marigold);
+}
+
+html:not(.driving) main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+html:not(.driving) #line {
+  display: none;
+}
+
+.route {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-content: start;
+  gap: 40px;
+  padding: 40px 24px 64px;
+  background: var(--ink);
+  color: var(--cream);
+}
+
+.route h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 56px;
+  line-height: 1;
+  color: var(--marigold);
+}
+
+.route ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route li a {
+  display: block;
+  padding: 10px 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.junction,
+.mini {
+  display: none;
+}
+
+/* ── the highway is running ─────────────────────────── */
+.driving,
+.driving body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.driving #world {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.driving.is-ready #world {
+  opacity: 1;
+}
+
+.driving #world.is-link {
+  cursor: pointer;
+}
+
+.driving #world.is-dragging {
+  cursor: grabbing;
+}
+
+/* what you see for the first second: a flat truck, engine running */
+.warmup {
+  display: none;
+}
+
+.driving .warmup {
+  position: fixed;
+  right: 0;
+  bottom: calc(var(--route-h) + 42px);
+  left: 0;
+  display: block;
+  height: 50px;
+  background: #43305c;
+  border-block: 6px solid var(--ink);
+  transition: opacity 0.3s, visibility 0s 0.3s;
+}
+
+.driving.is-ready .warmup {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.warmup svg {
+  position: absolute;
+  bottom: 18px;
+  left: 38.5%;
+  width: min(32%, 52vh);
+  translate: -50%;
+  animation: idle 0.16s infinite alternate;
+}
+
+@keyframes idle {
+  to {
+    transform: translateY(-1.5px);
+  }
+}
+
+.driving .sign {
+  position: fixed;
+  z-index: 2;
+  top: clamp(40px, 8.5vh, 92px);
+  left: clamp(20px, 4.5vw, 80px);
+  width: min(64vw, 1040px);
+  padding: 0;
+  pointer-events: none;
+}
+
+.driving .sign a {
+  pointer-events: auto;
+}
+
+.driving .sign p,
+.driving .sign #go {
+  transition: opacity 0.25s, translate 0.45s cubic-bezier(0.2, 1.5, 0.4, 1);
+}
+
+.driving .sign.is-away {
+  visibility: hidden;
+  transition: visibility 0s 0.3s;
+}
+
+.driving .sign.is-away p,
+.driving .sign.is-away #go {
+  opacity: 0;
+  translate: 0 14px;
+}
+
+.driving .sign h1 .ch {
+  animation: hang 0.62s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+  animation-delay: calc(var(--i) * 26ms);
+}
+
+.driving .sign.is-still h1 .ch {
+  animation: none;
+}
+
+.driving .sign.is-away h1 .ch {
+  animation: none;
+  opacity: 0;
+  transform: translateY(-0.5em) rotate(-8deg);
+  transition: opacity 0.18s, transform 0.22s ease-in;
+}
+
+@keyframes hang {
+  from {
+    opacity: 0;
+    transform: translateY(-0.9em) rotate(var(--r));
+  }
+}
+
+/* the road map along the bottom edge */
+.driving .route {
+  --cols: calc(var(--apps, 2) + var(--games, 5) + 1);
+  position: fixed;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(var(--route-h) + env(safe-area-inset-bottom));
+  padding: 0 0 env(safe-area-inset-bottom);
+  grid-template-columns: calc(var(--apps, 2) * 1fr) 1fr calc(var(--games, 5) * 1fr);
+  grid-template-columns: var(--grid, 2fr 1fr 5fr);
+  gap: 0;
+}
+
+/* centre line of the road */
+.driving .route::before {
+  content: '';
+  position: absolute;
+  top: 45px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--cream) 0 22px, transparent 22px 40px);
+  opacity: 0.32;
+}
+
+.driving .leg {
+  position: relative;
+  min-width: 0;
+}
+
+.driving .leg h2 {
+  position: absolute;
+  bottom: 100%;
+  padding: 8px 20px 1px;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--marigold);
+  cursor: pointer;
+}
+
+.driving .leg-apps h2 {
+  right: 0;
+  border-radius: 14px 0 0 0;
+  background: var(--peacock);
+  color: #fff;
+}
+
+.driving .leg-games h2 {
+  left: 0;
+  border-radius: 0 14px 0 0;
+}
+
+.driving .leg ul {
+  display: flex;
+  height: 100%;
+}
+
+.driving .leg li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.driving .route [data-stop] {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: var(--route-h);
+  padding: 64px 8px 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  color: var(--cream);
+  cursor: pointer;
+  outline-offset: -5px;
+}
+
+/* a kilometre stone for every stop */
+.driving .route [data-stop]::before {
+  content: '';
+  position: absolute;
+  top: 31px;
+  left: 50%;
+  width: 22px;
+  height: 28px;
+  margin-left: -11px;
+  border-radius: 11px 11px 3px 3px;
+  background: linear-gradient(var(--cap, var(--marigold)) 46%, var(--cream) 46%);
+  box-shadow: 0 0 0 5px var(--ink);
+  transition: transform 0.25s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+
+.driving .leg-apps [data-stop] {
+  --cap: var(--peacock);
+}
+
+.driving .junction {
+  --cap: var(--vermilion);
+}
+
+.driving .route [data-stop]:hover::before {
+  transform: translateY(-5px) scale(1.12);
+}
+
+.driving .route [aria-current] {
+  color: var(--marigold);
+}
+
+.driving .route [aria-current]::before {
+  opacity: 0;
+}
+
+.driving .mini {
+  position: absolute;
+  z-index: 1;
+  top: 24px;
+  left: 0;
+  display: block;
+  width: 58px;
+  margin-left: -29px;
+  pointer-events: none;
+}
+
+/* parked until it knows where it is */
+.driving:not(.is-ready) .mini {
+  opacity: 0;
+}
+
+/* ── small and portrait screens ─────────────────────── */
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  :root {
+    --route-h: 78px;
+  }
+
+  .corner {
+    left: 20px;
+    right: 20px;
+    justify-content: space-between;
+  }
+
+  .corner a,
+  #horn {
+    padding-inline: 14px;
+  }
+
+  #music {
+    order: 1;
+    min-width: 44px;
+    padding: 0;
+    height: 44px;
+  }
+
+  #music svg {
+    margin-top: 0;
+  }
+
+  #music span {
+    display: none;
+  }
+
+  .corner a {
+    margin-right: auto;
+  }
+
+  .driving .sign {
+    top: 82px;
+    right: 20px;
+    left: 20px;
+    width: auto;
+  }
+
+  .sign h1 {
+    font-size: clamp(48px, min(17vw, 12vh), 120px);
+  }
+
+  .sign h1.is-long {
+    font-size: clamp(44px, min(15.5vw, 9.5vh), 104px);
+  }
+
+  .driving .route [data-stop] {
+    padding: 0;
+    font-size: 0;
+  }
+
+  .driving .route [data-stop]::before {
+    top: 32px;
+  }
+
+  .driving .route::before {
+    top: 46px;
+  }
+
+  .driving .mini {
+    top: 26px;
+    width: 48px;
+    margin-left: -24px;
+  }
+}
+
+/* phones on their side */
+@media (max-height: 520px) {
+  :root {
+    --route-h: 66px;
+  }
+
+  .driving .sign {
+    top: 14px;
+    width: 56vw;
+  }
+
+  .corner {
+    left: auto;
+  }
+
+  .sign h1 {
+    font-size: min(9vw, 19vh);
+  }
+
+  .sign h1.is-long {
+    font-size: min(6.4vw, 14vh);
+  }
+
+  .sign p {
+    margin-top: 0.4em;
+    font-size: 16px;
+  }
+
+  #go {
+    margin-top: 8px;
+    font-size: 26px;
+  }
+
+  .driving .route [data-stop] {
+    padding: 0;
+    font-size: 0;
+  }
+
+  .driving .route [data-stop]::before {
+    top: 20px;
+  }
+
+  .driving .route::before {
+    top: 34px;
+  }
+
+  .driving .mini {
+    top: 14px;
+  }
+
+  .driving .leg h2 {
+    font-size: 22px;
+  }
+}
+
+/* ── thumbs: left and right, where the thumbs already are ── */
+.thumb,
+html:not(.driving) .thumbs {
+  display: none;
+}
+
+@media (pointer: coarse), (max-width: 860px), (max-aspect-ratio: 1/1), (max-height: 520px) {
+  .driving .thumbs {
+    --edge-b: env(safe-area-inset-bottom);
+    position: fixed;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 max(12px, env(safe-area-inset-right)) calc(12px + var(--edge-b)) max(12px, env(safe-area-inset-left));
+    background: var(--ink);
+  }
+
+  .thumb {
+    --paint: var(--marigold);
+    --band: var(--vermilion);
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    height: var(--thumb-h);
+    padding: 0 16px;
+    border: 0;
+    border-radius: 18px;
+    background: var(--paint);
+    box-shadow: inset 0 0 0 4px var(--paint), inset 0 0 0 6px var(--band);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.12;
+    text-align: left;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    transition: transform 0.1s, filter 0.1s;
+  }
+
+  #right {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  .thumbs svg {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .thumbs [data-to='app'] {
+    --paint: #007f79;
+    --band: var(--cream);
+    color: #fff;
+  }
+
+  .thumbs [data-to='home'] {
+    --paint: #d92410;
+    --band: var(--marigold);
+    color: #fff;
+  }
+
+  .thumbs [data-to='end'] {
+    --paint: #35274d;
+    --band: #35274d;
+    color: #a99bc4;
+    cursor: default;
+  }
+
+  .thumbs [data-to='end'] svg {
+    display: none;
+  }
+
+  .thumbs .is-down:not([data-to='end']) {
+    transform: scale(0.95);
+    filter: brightness(1.12);
+  }
+}
+
+/* upright: the road map sits on top of the two buttons */
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .driving .leg h2 {
+    padding: 8px 14px 0;
+    font-size: 25px;
+  }
+
+  .driving .warmup {
+    bottom: calc(var(--route-h) + var(--thumb-h) + 46px + env(safe-area-inset-bottom));
+    height: 20px;
+    border-width: 4px;
+  }
+
+  .warmup svg {
+    bottom: 6px;
+    left: 30.5%;
+    width: 51%;
+  }
+
+  .driving .route {
+    bottom: calc(var(--thumb-h) + 12px + env(safe-area-inset-bottom));
+    height: var(--route-h);
+    padding: 0;
+  }
+}
+
+/* a phone with browser toolbars above and below: every row gives up a little */
+@media (max-height: 740px) and (max-aspect-ratio: 1/1) {
+  :root {
+    --route-h: 52px;
+    --thumb-h: 66px;
+  }
+
+  .corner {
+    top: 12px;
+  }
+
+  .driving .sign {
+    top: 71px;
+  }
+
+  .sign h1,
+  .sign h1.is-long {
+    font-size: min(15vw, 8.2vh);
+  }
+
+  .sign p {
+    margin-top: 0.5em;
+    font-size: 17px;
+  }
+
+  #go {
+    margin-top: 12px;
+    font-size: 27px;
+  }
+
+  .driving .leg h2 {
+    padding: 7px 14px 0;
+    font-size: 22px;
+  }
+
+  .driving .route [data-stop]::before {
+    top: 14px;
+  }
+
+  .driving .route::before {
+    top: 28px;
+  }
+
+  .driving .mini {
+    top: 10px;
+    width: 42px;
+    margin-left: -21px;
+  }
+}
+
+@media (max-height: 520px) {
+  .driving .warmup {
+    bottom: calc(var(--route-h) + 38px + env(safe-area-inset-bottom));
+    height: 22px;
+    border-width: 4px;
+  }
+
+  .warmup svg {
+    bottom: 6px;
+    left: 39.5%;
+    width: min(32%, 52vh);
+  }
+}
+
+/* sideways: a button in each bottom corner, the road map between them */
+@media (max-height: 520px), (pointer: coarse) and (min-width: 861px) and (min-aspect-ratio: 1/1) {
+  .driving .route {
+    --side: calc(168px + max(12px, env(safe-area-inset-left), env(safe-area-inset-right)));
+    right: var(--side);
+    bottom: 0;
+    left: var(--side);
+    height: calc(var(--route-h) + env(safe-area-inset-bottom));
+    padding: 0 0 env(safe-area-inset-bottom);
+    /* paints the bar on behind the two buttons */
+    box-shadow: var(--side) 0 var(--ink), calc(-1 * var(--side)) 0 var(--ink);
+  }
+
+  .driving .thumbs {
+    z-index: 3;
+    align-items: center;
+    height: calc(var(--route-h) + var(--edge-b));
+    padding-bottom: var(--edge-b);
+    background: none;
+    pointer-events: none;
+  }
+
+  .driving .thumbs > * {
+    pointer-events: auto;
+  }
+
+  .thumb {
+    flex: 0 0 158px;
+    height: min(var(--thumb-h), var(--route-h) - 10px);
+    padding: 0 13px;
+    font-size: 15px;
+  }
+}
+
+/* tablets sideways keep the names under the stones */
+@media (pointer: coarse) and (min-width: 861px) and (min-aspect-ratio: 1/1) and (min-height: 521px) {
+  .driving .route [data-stop] {
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+}
+
+/* the smallest phones */
+@media (max-width: 359px) {
+  .corner {
+    gap: 6px;
+  }
+
+  .corner a,
+  #horn {
+    padding-inline: 9px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  .driving .mini {
+    width: 36px;
+    margin-left: -18px;
+  }
+
+  .thumb {
+    gap: 6px;
+    padding: 0 11px;
+    font-size: 15px;
+  }
+
+  .thumbs svg {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}
